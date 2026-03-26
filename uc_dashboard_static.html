@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UC Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px; }
+        h1 { color: #333; }
+        .container { max-width: 1200px; margin: auto; overflow: hidden; }
+        .card { background: #fff; padding: 20px; border-radius: 5px; box-shadow: 0 0 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        button { padding: 10px 15px; background: #5cb85c; border: none; border-radius: 5px; color: white; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>UC User Dashboard</h1>
+        <div class="card" id="userData">
+            <h2>User Data</h2>
+            <button onclick="loadUserData()">Load User Data</button>
+            <div id="userList"></div>
+        </div>
+        <div class="card" id="payments">
+            <h2>Payments</h2>
+            <button onclick="loadPayments()">Load Payments</button>
+            <div id="paymentList"></div>
+        </div>
+        <div class="card" id="bundles">
+            <h2>Bundles</h2>
+            <button onclick="loadBundles()">Load Bundles</button>
+            <div id="bundleList"></div>
+        </div>
+        <div class="card" id="communications">
+            <h2>Communications</h2>
+            <button onclick="loadCommunications()">Load Communications</button>
+            <div id="communicationList"></div>
+        </div>
+    </div>
+
+    <script>
+        function loadUserData() {
+            // Sample user data
+            const users = [{ name: 'John Doe', email: 'john@example.com' }, { name: 'Jane Smith', email: 'jane@example.com' }];
+            const userList = document.getElementById('userList');
+            userList.innerHTML = '<ul>' + users.map(user => `<li>${user.name} - ${user.email}</li>`).join('') + '</ul>';
+        }
+        
+        function loadPayments() {
+            // Sample payment data
+            const payments = [{ date: '2026-03-01', amount: '$100' }, { date: '2026-03-15', amount: '$250' }];
+            const paymentList = document.getElementById('paymentList');
+            paymentList.innerHTML = '<ul>' + payments.map(payment => `<li>${payment.date} - ${payment.amount}</li>`).join('') + '</ul>';
+        }
+        
+        function loadBundles() {
+            // Sample bundle data
+            const bundles = [{ name: 'Basic Bundle', price: '$20' }, { name: 'Premium Bundle', price: '$50' }];
+            const bundleList = document.getElementById('bundleList');
+            bundleList.innerHTML = '<ul>' + bundles.map(bundle => `<li>${bundle.name} - ${bundle.price}</li>`).join('') + '</ul>';
+        }
+        
+        function loadCommunications() {
+            // Sample communication data
+            const communications = [{ message: 'User joined', timestamp: '2026-03-26 05:58:17' }, { message: 'Payment received', timestamp: '2026-03-26 06:00:00' }];
+            const communicationList = document.getElementById('communicationList');
+            communicationList.innerHTML = '<ul>' + communications.map(com => `<li>${com.timestamp} - ${com.message}</li>`).join('') + '</ul>';
+        }
+    </script>
+</body>
+</html>
